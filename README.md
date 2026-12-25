@@ -1,12 +1,16 @@
 # Subtitle Check
 
-Check Tamil, English and mixed-language SRT subtitles before delivery. Open a file, jump to the exact line behind a warning, edit it and save a new copy. Processing stays on your device.
+Check Tamil, English and mixed-language SRT files for timing overlaps, long lines and fast reading speeds. Select a warning to jump to the affected line, edit the text or timing and save a new copy. Your subtitles stay on your device.
 
-**தமிழில் பயன்படுத்த** — `index.html` கோப்பை browser-ல் திறந்து **தமிழ்** தேர்வு செய்யுங்கள். **SRT திறக்க** மூலம் ஒரு கோப்பைத் தேர்வு செய்யுங்கள். ஒரு பிழையைக் கிளிக் செய்தால் அதற்கான வரிக்குச் செல்லலாம். நேரம் அல்லது வசனத்தைத் திருத்திய பின் **SRT நகல் சேமிக்க** தேர்வு செய்யுங்கள். பக்கத்தை மூடுவதற்கு முன் உங்கள் மாற்றங்களைச் சேமிக்கவும்.
+**[Open the live editor](https://manibharathink.github.io/subtitle-check/)** · [Download the offline editor](https://github.com/Manibharathink/subtitle-check/releases/latest/download/Subtitle-Check.html) · [Release notes](https://github.com/Manibharathink/subtitle-check/releases)
 
-## Start here
+**தமிழில் பயன்படுத்த** — [வசனத் திருத்தியைத் திறந்து](https://manibharathink.github.io/subtitle-check/) மேலே உள்ள **தமிழ்** பொத்தானை அழுத்துங்கள். **SRT திறக்க** மூலம் ஒரு கோப்பைத் தேர்வு செய்யுங்கள். பிழையைக் கிளிக் செய்தால் அந்த வரிக்குச் செல்லலாம். திருத்திய பின் **SRT நகல் சேமிக்க** என்பதை அழுத்துங்கள்.
 
-For a single-file build, see [Releases](https://github.com/Manibharathink/subtitle-check/releases) or run `node bundle.js` in the project directory. Open `Subtitle-Check.html` on your computer. For the source version, open `index.html` with `checker.js` and `editor.js` in the same folder.
+[![Subtitle Check showing a Tamil and English sample with a timing overlap and two readability warnings](docs/subtitle-check.png)](https://manibharathink.github.io/subtitle-check/)
+
+## Work offline
+
+Open the downloaded `Subtitle-Check.html` in a modern browser. You can disconnect from the internet after downloading. To use the source version, keep `index.html`, `checker.js` and `editor.js` together and open `index.html`.
 
 ## Try the example
 
