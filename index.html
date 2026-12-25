@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Subtitle Check</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px Arial,'Noto Sans Tamil',sans-serif;color:#182e2b;background:#f3f5f3;--green:#07654d;--edge:#d8e0dc;--light:#5a6d68}
+body{margin:0}
+main,nav{width:min(1190px,94%);margin:auto}
+nav,header,.row,.bar,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:20px 0;border-bottom:1px solid var(--edge)}
+svg{vertical-align:middle;flex-shrink:0}
+.small{font-size:13px;color:var(--light);line-height:1.6}
+.status{color:var(--green);font-size:13px;display:flex;align-items:center;gap:7px}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#13a175}
+header{padding:32px 0;flex-wrap:wrap;gap:20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.1vw,42px);letter-spacing:-1.6px;margin-bottom:7px}
+h2{font-size:17px;letter-spacing:-.4px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--edge);background:#fff;padding:11px 16px;border-radius:9px;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-weight:600;font-size:14px;transition:background .16s}
+button:hover{background:#edf3ef}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover{background:#044c39}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #40b48a;outline-offset:-2px}
+button:disabled{opacity:.45;cursor:auto}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.panel{min-width:0;background:white;border:1px solid var(--edge);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.bar{min-height:62px;padding:14px 20px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.name{font:13px monospace;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:65%;color:var(--green)}
+textarea{width:100%;resize:vertical;min-height:260px;flex:1 0 auto;height:436px;font:14px/1.8 'Consolas','Noto Sans Tamil',monospace;tab-size:2;background:#fcfdfc;border:none;display:block;padding:18px 21px;border-radius:0}
+.foot{border-top:1px solid var(--edge);padding:13px 17px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:16px 19px}
+.stats>div{border-radius:10px;background:#f1f4f3;padding:13px 15px;display:grid;gap:4px;font-size:13px}
+.stats b{font-size:27px;font-weight:600}
+.stats .error{color:#9e3730;background:#fdf0ee}
+.stats .warning{color:#8c510d;background:#fff5df}
+#issues{padding:0 19px;max-height:372px;overflow:auto;flex:1 1 220px}
+.issue{display:flex;align-items:center;text-align:left;border:none;width:100%;padding:16px 4px;gap:12px;border-radius:0;border-top:1px solid #e8ecea;justify-content:flex-start;line-height:1.45}
+.issue>span:nth-child(2){flex:1}
+.issue small{display:block;color:var(--light);font-size:12px;font-weight:400;line-height:1.7;margin-top:4px;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;background:#c54f4b;border-radius:50%;flex-shrink:0}
+.warning .dot{background:#e6a23e}
+.issue:after{content:'';width:7px;height:7px;transform:rotate(45deg);border-right:1.5px solid var(--light);border-top:1.5px solid var(--light);margin-right:5px;flex-shrink:0}
+.good{padding:36px 0;font-size:16px;color:var(--green);line-height:1.7}
+.settings{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+label{font-size:13px;color:var(--light)}
+input[type=number]{width:63px;border:1px solid var(--edge);border-radius:8px;padding:8px 5px;background:white;color:#193531}
+footer{margin:17px 0 28px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#notice:empty{display:none}
+#notice{padding:10px 0;color:#913423}
+#lang{padding:7px 12px;font-size:13px}
+[lang=ta] h1,[lang=ta] h2{letter-spacing:normal}
+[lang=ta] button{font-size:13px}
+[lang=ta] .stats>div{font-size:11px;padding:11px 9px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}header{padding:22px 0}textarea{height:325px}.status{font-size:12px}#issues{flex-basis:auto;min-height:90px}.panel{border-radius:12px}.bar{padding:12px 15px}.stats{padding:13px}.buttons{flex-wrap:wrap}.foot{padding:12px}h1{font-size:31px}}
+@media(max-width:430px){.stats>div{padding:11px 9px;font-size:12px}.settings{gap:9px}label{font-size:12px}.name{max-width:54%}button{padding:10px 12px}textarea{font-size:13px;padding:14px}.issue{font-size:13px}.issue small{font-size:11px}}
+</style>
+</head>
+<body>
+<nav>
+ <span class="status" data-i="Local processing|உங்கள் சாதனத்தில் மட்டும்"></span><button id="lang">தமிழ்</button>
+</nav>
+<main>
+<header>
+ <div><h1 data-i="Subtitle Check|வசனச் சரிபார்ப்பு"></h1><p class="small" data-i="Find timing and readability issues before you export.|வசனங்களின் நேரத்தையும் படிக்கும் வேகத்தையும் சரிபார்க்கவும்."></p></div>
+ <div class="buttons"><button id="sample" data-i="Load sample|மாதிரி"></button><button id="open" class="primary"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m-5 5 5-5 5 5M3 12v5h14v-5"/></svg><span data-i="Open SRT|SRT திறக்க"></span></button><input hidden type="file" accept=".srt" id="file"></div>
+</header>
+<p id="notice" role="alert"></p>
+<div class="grid">
+ <section class="panel">
+  <div class="bar"><h2 data-i="Editor|திருத்தம்"></h2><span class="name" id="name"></span></div>
+  <textarea spellcheck="false" id="source" aria-label="SRT editor"></textarea>
+  <div class="row foot"><button id="clear" data-i="Clear|அழிக்க"></button><button id="save" class="primary" data-i="Save SRT copy|SRT நகல் சேமிக்க"></button></div>
+ </section>
+ <section class="panel">
+  <div class="bar"><h2 data-i="Review|முடிவுகள்"></h2><button id="report" data-i="Export JSON|JSON சேமிக்க"></button></div>
+  <div class="stats" aria-live="polite"><div><b id="count">0</b><span data-i="Captions|வசனங்கள்"></span></div><div class="error"><b id="errors">0</b><span data-i="Errors|பிழைகள்"></span></div><div class="warning"><b id="warnings">0</b><span data-i="Warnings|கவனிக்க"></span></div></div>
+  <div id="issues"></div>
+  <div class="row foot settings"><label><span data-i="Chars / line|எழுத்து / வரி"></span> <input type="number" min="1" max="999" value="42" id="width"></label><label><span data-i="Chars / sec|எழுத்து / நொடி"></span> <input type="number" min="1" max="999" value="18" id="speed"></label></div>
+ </section>
+</div>
+<footer class="small"><span data-i="Select an issue to jump to its line. Your file stays on this device.|பிழையைத் தேர்வு செய்தால் அந்த வரிக்குச் செல்லலாம். கோப்பு வெளியே அனுப்பப்படாது."></span><span>UTF-8 · SRT &nbsp; / &nbsp; v0.1.0</span></footer>
+</main>
+<script src="checker.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

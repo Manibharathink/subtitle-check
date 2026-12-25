@@ -1,0 +1,8 @@
+node_modules/
+Subtitle-Check.html
+.DS_Store
+.env*
+*.srt
+!examples/clean.srt
+!examples/review.srt
+*-review.json
