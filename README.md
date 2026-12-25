@@ -4,11 +4,15 @@ Check Tamil, English and mixed-language SRT subtitles before delivery. Open a fi
 
 **தமிழில் பயன்படுத்த** — `index.html` கோப்பை browser-ல் திறந்து **தமிழ்** தேர்வு செய்யுங்கள். **SRT திறக்க** மூலம் ஒரு கோப்பைத் தேர்வு செய்யுங்கள். ஒரு பிழையைக் கிளிக் செய்தால் அதற்கான வரிக்குச் செல்லலாம். நேரம் அல்லது வசனத்தைத் திருத்திய பின் **SRT நகல் சேமிக்க** தேர்வு செய்யுங்கள். பக்கத்தை மூடுவதற்கு முன் உங்கள் மாற்றங்களைச் சேமிக்கவும்.
 
+## Start here
+
+For a single-file build, see [Releases](https://github.com/Manibharathink/subtitle-check/releases) or run `node bundle.js` in the project directory. Open `Subtitle-Check.html` on your computer. For the source version, open `index.html` with `checker.js` and `editor.js` in the same folder.
+
 ## Try the example
 
-1. Keep the files together and open `index.html` in a modern browser with `Intl.Segmenter`. No installation or API key is needed.
+1. In a modern browser with `Intl.Segmenter`, choose **Load sample**. No installation or API key is needed.
 2. The sample starts with one error and two warnings. Click the overlap. Caption 2 starts at 3.2 seconds while caption 1 ends at 3.5 seconds.
-3. Change caption 1's ending to `00:00:03,200`. The overlap disappears. Adjust the timing of caption 3 and split the long line in caption 4, or compare with `examples/clean.srt`.
+3. Change caption 1's ending to `00:00:03,200`. The overlap disappears. Adjust the timing of caption 3 and split the long line in caption 4, or compare with [the corrected example](examples/clean.srt).
 4. Choose **Save SRT copy**. The exported copy uses UTF-8 and Windows line endings. Inspect the result against the actual video before delivery.
 
 ## Use it in a script
@@ -50,4 +54,8 @@ Locations use one-based source lines and cue positions. A report excludes captio
 - Check intentional overlaps manually. The tool cannot check translation, audio sync or final pixel width. Fix malformed blocks first, then recheck.
 - Save edits before closing or reloading. There is no cloud storage, telemetry or automatic backup.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to report an issue or propose a change.
+## Feedback
+
+[Report a problem](https://github.com/Manibharathink/subtitle-check/issues/new?template=bug.md) in Tamil or English. Include a short, invented example and the settings you used. Keep private dialogue and client files out of public issues.
+
+[Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT License](LICENSE)

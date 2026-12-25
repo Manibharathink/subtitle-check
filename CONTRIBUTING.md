@@ -8,3 +8,7 @@ Use invented subtitles in public reports. Never upload client captions or unrele
 2. For checker changes, add a regression test under `test/` and run `node --test`. Keep processing local and dependency-free.
 3. For interface changes, verify Tamil and English labels, keyboard navigation, issue selection and both downloads. Keep the embedded demo in sync with `examples/review.srt`.
 4. Explain the before and after behavior in the pull request. If you changed a rule, include the reason and any cases where the check could be misleading.
+
+## Maintainer releases
+
+On the original repository, a push to `main` with an exact commit subject such as `Release v0.1.0` publishes the matching first version in `CHANGELOG.md` after both test jobs pass. Use a new version for each release. Routine commits and pull requests only run tests.
